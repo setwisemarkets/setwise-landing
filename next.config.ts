@@ -1,0 +1,16 @@
+import type { NextConfig } from "next";
+
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
+const nextConfig: NextConfig = isGitHubPages
+  ? {
+      basePath: "/setwise-landing",
+      output: "export",
+      trailingSlash: true,
+      typescript: {
+        tsconfigPath: "tsconfig.pages.json",
+      },
+    }
+  : {};
+
+export default nextConfig;
